@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lee Jungheon | KENTECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --primary:#1a3a5c; --accent:#2e7dd1; --light:#f4f7fb; --text:#222; --sub:#555; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:#fff; color:var(--text); }
+
+    .page { display:none; }
+    .page.active { display:block; }
+
+    nav {
+      background:var(--primary); padding:0 40px;
+      display:flex; align-items:center; justify-content:space-between;
+      height:60px; position:sticky; top:0; z-index:100;
+    }
+    nav .logo { color:#fff; font-weight:700; font-size:1.1rem; letter-spacing:1px; cursor:pointer; }
+    nav ul { list-style:none; display:flex; gap:24px; }
+    nav ul li a, nav ul li button {
+      color:#cde; text-decoration:none; font-size:0.9rem;
+      background:none; border:none; cursor:pointer; font-family:inherit; padding:0;
+    }
+    nav ul li a:hover, nav ul li button:hover { color:#fff; }
+    .nav-btn-project {
+      background:rgba(255,255,255,0.18); color:#fff !important;
+      padding:6px 16px; border-radius:6px; font-weight:600;
+    }
+    .nav-btn-project:hover { background:rgba(255,255,255,0.3) !important; }
+
+    /* HERO */
+    .hero {
+      background:linear-gradient(135deg,var(--primary) 0%,#2563a8 100%);
+      color:#fff; padding:80px 40px 60px;
+      display:flex; align-items:center; gap:50px; flex-wrap:wrap;
+    }
+    .hero-avatar {
+      width:130px; height:130px; border-radius:50%;
+      background:rgba(255,255,255,0.15);
+      display:flex; align-items:center; justify-content:center;
+      font-size:3.5rem; border:3px solid rgba(255,255,255,0.4); flex-shrink:0;
+    }
+    .hero-text h1 { font-size:2.2rem; font-weight:700; margin-bottom:6px; }
+    .hero-text .sub { font-size:1rem; color:#b8d4f0; margin-bottom:14px; }
+    .badge-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .badge { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35); color:#fff; padding:5px 14px; border-radius:20px; font-size:0.82rem; }
+    .hero-links { margin-top:18px; display:flex; gap:12px; }
+    .btn { padding:9px 22px; border-radius:6px; font-size:0.88rem; text-decoration:none; font-weight:600; cursor:pointer; border:none; font-family:inherit; transition:opacity .2s; }
+    .btn-white { background:#fff; color:var(--primary); }
+    .btn-outline { border:2px solid #fff; color:#fff; background:none; }
+    .btn:hover { opacity:0.85; }
+
+    section { padding:60px 40px; max-width:900px; margin:0 auto; }
+    section h2 { font-size:1.4rem; font-weight:700; color:var(--primary); border-left:4px solid var(--accent); padding-left:12px; margin-bottom:28px; }
+
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .info-card { background:var(--light); border-radius:10px; padding:20px 24px; }
+    .info-card .label { font-size:0.78rem; color:var(--sub); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+    .info-card .value { font-size:0.97rem; font-weight:600; }
+
+    .interest-list { display:flex; flex-wrap:wrap; gap:12px; }
+    .interest-tag { background:#e8f0fb; color:var(--primary); padding:8px 18px; border-radius:20px; font-size:0.88rem; font-weight:600; border:1px solid #c2d8f5; }
+
+    .award-item { display:flex; align-items:flex-start; gap:16px; background:var(--light); border-radius:10px; padding:18px 22px; margin-bottom:14px; }
+    .award-icon { font-size:1.8rem; flex-shrink:0; }
+    .award-title { font-weight:700; font-size:0.97rem; margin-bottom:4px; }
+    .award-desc { font-size:0.84rem; color:var(--sub); }
+
+    .project-card { border:1px solid #dce8f7; border-radius:12px; overflow:hidden; margin-bottom:20px; transition:box-shadow .2s; }
+    .project-card:hover { box-shadow:0 6px 24px rgba(30,80,160,0.12); }
+    .project-header { background:var(--primary); color:#fff; padding:16px 22px; }
+    .project-header .proj-title { font-size:1.05rem; font-weight:700; }
+    .project-header .proj-team { font-size:0.82rem; color:#b8d4f0; margin-top:4px; }
+    .project-body { padding:18px 22px; }
+    .tag-row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+    .tag { background:#e8f0fb; color:var(--accent); padding:3px 10px; border-radius:10px; font-size:0.78rem; font-weight:600; }
+    .project-body p { font-size:0.9rem; color:var(--sub); line-height:1.6; }
+
+    .goto-btn {
+      display:inline-block; margin-top:14px;
+      background:var(--accent); color:#fff;
+      padding:10px 24px; border-radius:8px;
+      font-weight:700; font-size:0.9rem;
+      cursor:pointer; border:none; font-family:inherit;
+    }
+    .goto-btn:hover { background:#1a5fa8; }
+
+    .goal-box { background:linear-gradient(120deg,#e8f0fb,#f4f7fb); border-left:4px solid var(--accent); border-radius:10px; padding:24px 28px; font-size:0.97rem; line-height:1.8; }
+
+    /* PROJECT PAGE */
+    .proj-hero { background:linear-gradient(135deg,#0f2744,#1a5fa8); color:#fff; padding:70px 40px 50px; text-align:center; }
+    .course-tag { display:inline-block; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); padding:5px 16px; border-radius:20px; font-size:0.82rem; margin-bottom:20px; }
+    .proj-hero h1 { font-size:2.2rem; font-weight:700; margin-bottom:10px; }
+    .proj-hero .subtitle { font-size:1rem; color:#a8c8f0; margin-bottom:24px; }
+    .author-row { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .author-chip { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); padding:8px 20px; border-radius:30px; font-size:0.88rem; }
+    .author-chip span { color:#b8d4f0; font-size:0.78rem; display:block; }
+
+    .card { background:var(--light); border-radius:12px; padding:22px 26px; margin-bottom:16px; }
+    .card h3 { font-size:1rem; color:var(--primary); margin-bottom:8px; }
+    .card p, .card li { font-size:0.9rem; color:var(--sub); line-height:1.7; }
+    .card ul { padding-left:18px; }
+
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; border-radius:10px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+    th { background:var(--primary); color:#fff; padding:13px 18px; text-align:left; font-weight:600; }
+    td { padding:12px 18px; border-bottom:1px solid #e5edf7; }
+    tr:last-child td { border-bottom:none; }
+    tr:nth-child(even) td { background:#f8fafd; }
+    .emoji-cell { font-size:1.4rem; text-align:center; }
+
+    .pipeline { display:flex; background:var(--light); border-radius:12px; overflow:hidden; margin-bottom:20px; flex-wrap:wrap; }
+    .pipe-step { flex:1; padding:20px 18px; text-align:center; border-right:1px solid #dce8f7; min-width:130px; }
+    .pipe-step:last-child { border-right:none; }
+    .pipe-step .num { width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; margin:0 auto 10px; }
+    .pipe-step .plabel { font-size:0.82rem; font-weight:700; color:var(--primary); margin-bottom:5px; }
+    .pipe-step .desc { font-size:0.78rem; color:var(--sub); }
+
+    .result-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .result-card { border-radius:12px; padding:20px 22px; border:1px solid #dce8f7; }
+    .result-card.success { border-left:4px solid #22c55e; }
+    .result-card.fail { border-left:4px solid #ef4444; }
+    .result-card h4 { font-size:0.92rem; margin-bottom:8px; color:var(--primary); }
+    .result-card li { font-size:0.86rem; color:var(--sub); line-height:1.7; }
+
+    .code-block { background:#0f1e30; color:#a8d0f0; border-radius:10px; padding:22px 26px; font-family:'Courier New',monospace; font-size:0.82rem; line-height:1.7; overflow-x:auto; margin-bottom:16px; }
+    .code-block .comment { color:#4a7a9b; }
+    .code-block .keyword { color:#56aeff; }
+    .code-block .string { color:#7ec8a0; }
+    .code-block .number { color:#f0a060; }
+
+    .lib-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+    .lib-card { background:var(--light); border-radius:10px; padding:16px 18px; border-top:3px solid var(--accent); }
+    .lib-card .lib-name { font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:5px; }
+    .lib-card .lib-desc { font-size:0.81rem; color:var(--sub); }
+
+    hr.divider { border:none; border-top:1px solid #e5edf7; margin:0 40px; }
+    footer { background:var(--primary); color:#8ab4d8; text-align:center; padding:28px 20px; font-size:0.85rem; }
+    footer a { color:#fff; text-decoration:none; cursor:pointer; }
+
+    @media(max-width:600px) {
+      .about-grid { grid-template-columns:1fr; }
+      .hero { padding:50px 24px 40px; }
+      section { padding:40px 24px; }
+      .result-grid { grid-template-columns:1fr; }
+      .pipeline { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="logo" onclick="showPage('home')">LEE JUNGHEON</span>
+  <ul>
+    <li><a href="#" onclick="showPage('home');scrollTo('about')">About</a></li>
+    <li><a href="#" onclick="showPage('home');scrollTo('interests')">Interests</a></li>
+    <li><a href="#" onclick="showPage('home');scrollTo('awards')">Awards</a></li>
+    <li><a href="#" onclick="showPage('home');scrollTo('projects')">Projects</a></li>
+    <li><a href="#" onclick="showPage('home');scrollTo('goal')">Goal</a></li>
+    <li><button class="nav-btn-project" onclick="showPage('project')">📌 Project Page</button></li>
+  </ul>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-avatar">🎓</div>
+    <div class="hero-text">
+      <h1>Lee Jungheon <span style="font-size:1.2rem;font-weight:300;">이중헌</span></h1>
+      <div class="sub">School of Energy Engineering · KENTECH · Student ID: 20240538</div>
+      <div class="badge-row">
+        <span class="badge">🇰🇷 South Korea</span>
+        <span class="badge">⚡ Energy Engineering</span>
+        <span class="badge">🔬 1st Year Undergraduate</span>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/sprcme" target="_blank" class="btn btn-white">🐙 GitHub</a>
+        <button class="btn btn-outline" onclick="showPage('project')">📊 View Project</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="info-card"><div class="label">Full Name</div><div class="value">Lee Jungheon (이중헌)</div></div>
+      <div class="info-card"><div class="label">Student ID</div><div class="value">20240538</div></div>
+      <div class="info-card"><div class="label">Institution</div><div class="value">KENTECH — Korea Institute of Energy Technology</div></div>
+      <div class="info-card"><div class="label">Department</div><div class="value">School of Energy Engineering</div></div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="interests">
+    <h2>Academic Interests</h2>
+    <div class="interest-list">
+      <span class="interest-tag">🔋 Hydrogen Energy</span>
+      <span class="interest-tag">⚡ Grid Modernization</span>
+      <span class="interest-tag">🌱 Renewable Energy Storage</span>
+      <span class="interest-tag">🔌 Next-Generation Power Grid</span>
+      <span class="interest-tag">🤖 AI in Energy Systems</span>
+      <span class="interest-tag">🌍 Global Energy Transition</span>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="awards">
+    <h2>Honors & Awards</h2>
+    <div class="award-item">
+      <div class="award-icon">🏆</div>
+      <div>
+        <div class="award-title">Educational Volunteering Award</div>
+        <div class="award-desc">Korea Electric Power Corporation (한국전력공사) — Recognized for outstanding contribution to educational volunteering activities.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="proj-title">AI-Based Media Controller — YouTube Gesture Control System</div>
+        <div class="proj-team">EF1003 Term Project 01 · Team 7 · Lee Jungheon & Wang Junhwan</div>
+      </div>
+      <div class="project-body">
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Gesture Recognition</span>
+          <span class="tag">AI / ML</span>
+        </div>
+        <p>A real-time, hands-free YouTube media controller using deep learning gesture recognition via webcam. Detects hand gestures and maps them to keyboard shortcuts — enabling Play/Pause, Skip, and Mute without touching a mouse or keyboard.</p>
+        <button class="goto-btn" onclick="showPage('project')">→ View Full Project Page</button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="goal">
+    <h2>Long-Term Goal</h2>
+    <div class="goal-box">
+      My long-term goal is to <strong>research hydrogen and other advanced energy production & storage technologies</strong>, and apply these innovations to develop a <strong>next-generation power grid</strong> — revolutionizing both South Korea's and the world's energy infrastructure toward a cleaner, more resilient ecosystem.
+    </div>
+  </section>
+
+  <footer>
+    <p>Lee Jungheon (이중헌) · KENTECH School of Energy Engineering · 20240538</p>
+    <p style="margin-top:8px;"><a href="https://github.com/sprcme" target="_blank">github.com/sprcme</a> &nbsp;·&nbsp; <a onclick="showPage('project')">Project Page →</a></p>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ===== PROJECT PAGE ===== -->
+<div id="page-project" class="page">
+
+  <div class="proj-hero">
+    <div class="course-tag">EF1003 Data Literacy Foundation · Term Project 01</div>
+    <h1>AI-Based Media Controller</h1>
+    <div class="subtitle">YouTube Gesture Control System using Deep Learning & Computer Vision</div>
+    <div class="author-row">
+      <div class="author-chip">Lee Jungheon (이중헌)<span>20240538</span></div>
+      <div class="author-chip">Wang Junhwan (왕준환)<span>20260063</span></div>
+      <div class="author-chip">Team 7<span>KENTECH · 2024</span></div>
+    </div>
+  </div>
+
+  <section id="motivation">
+    <h2>🎯 Motivation & Problem Definition</h2>
+    <div class="card">
+      <h3>Problem</h3>
+      <p>Controlling media playback with a mouse or keyboard is inconvenient during multitasking — such as cooking, eating, or exercising. Users must interrupt what they are doing to physically interact with input devices.</p>
+    </div>
+    <div class="card">
+      <h3>Solution</h3>
+      <p>Build a <strong>hands-free, AI-driven gesture control system</strong> that uses a standard webcam to recognize hand gestures in real-time and map them to keyboard shortcuts — enabling full YouTube playback control without touching any device.</p>
+    </div>
+    <div class="card">
+      <h3>Why AI?</h3>
+      <p>Rule-based computer vision struggles with varying lighting, backgrounds, and hand shapes. A trained deep learning model (via Teachable Machine) learns from diverse real-world data, enabling reliable real-time classification.</p>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="methods">
+    <h2>🧪 Dataset & Methods</h2>
+
+    <h3 style="color:var(--primary);margin-bottom:14px;">Algorithm Pipeline</h3>
+    <div class="pipeline" style="margin-bottom:28px;">
+      <div class="pipe-step"><div class="num">1</div><div class="plabel">Initialize</div><div class="desc">Load webcam & AI model</div></div>
+      <div class="pipe-step"><div class="num">2</div><div class="plabel">Capture</div><div class="desc">Read frame, flip horizontally</div></div>
+      <div class="pipe-step"><div class="num">3</div><div class="plabel">Preprocess</div><div class="desc">Resize 224×224, normalize [−1,1]</div></div>
+      <div class="pipe-step"><div class="num">4</div><div class="plabel">Inference</div><div class="desc">model.predict → argmax</div></div>
+      <div class="pipe-step"><div class="num">5</div><div class="plabel">Control</div><div class="desc">conf > 95% & cooldown → send key</div></div>
+    </div>
+
+    <h3 style="color:var(--primary);margin-bottom:14px;">Gesture Mapping</h3>
+    <table style="margin-bottom:28px;">
+      <thead><tr><th>#</th><th>Gesture</th><th>Visual</th><th>Action</th><th>Key</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>Background (Idle)</td><td class="emoji-cell">🚫</td><td>No action</td><td>—</td></tr>
+        <tr><td>1</td><td>Pointer (Index Finger)</td><td class="emoji-cell">☝️</td><td>Play / Pause</td><td><code>Spacebar</code></td></tr>
+        <tr><td>2</td><td>Fist</td><td class="emoji-cell">✊</td><td>Skip Forward 5s</td><td><code>→ Arrow</code></td></tr>
+        <tr><td>3</td><td>Palm (Open Hand)</td><td class="emoji-cell">🖐️</td><td>Mute / Unmute</td><td><code>M Key</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="color:var(--primary);margin-bottom:14px;">Data Collection & Curation</h3>
+    <div class="card" style="margin-bottom:28px;">
+      <ul>
+        <li>Collected <strong>hundreds of webcam images per class</strong> using Google Teachable Machine</li>
+        <li>Ensured <strong>balanced data</strong> across all 4 gesture classes to prevent model bias</li>
+        <li>Captured images under <strong>various lighting conditions and backgrounds</strong></li>
+        <li>Removed noisy/ambiguous samples; verified class boundaries are clearly distinct</li>
+      </ul>
+    </div>
+
+    <h3 style="color:var(--primary);margin-bottom:14px;">Key Code Logic</h3>
+    <div class="code-block">
+<span class="comment"># Image Preprocessing</span>
+img = cv2.resize(frame, (<span class="number">224</span>, <span class="number">224</span>), interpolation=cv2.INTER_AREA)
+img = np.asarray(img, dtype=np.float32).reshape(<span class="number">1</span>, <span class="number">224</span>, <span class="number">224</span>, <span class="number">3</span>)
+img = (img / <span class="number">127.5</span>) - <span class="number">1</span>   <span class="comment"># Normalize to [-1, 1]</span>
+
+<span class="comment"># Inference + Cooldown Control Logic</span>
+<span class="keyword">if</span> confidence_score > <span class="number">0.95</span> <span class="keyword">and</span> (current_time - last_action_time > cooldown_seconds):
+    <span class="keyword">if</span> index == <span class="number">1</span>: pyautogui.press(<span class="string">'space'</span>)   <span class="comment"># Play/Pause</span>
+    <span class="keyword">elif</span> index == <span class="number">2</span>: pyautogui.press(<span class="string">'right'</span>)  <span class="comment"># Skip 5s</span>
+    <span class="keyword">elif</span> index == <span class="number">3</span>: pyautogui.press(<span class="string">'m'</span>)      <span class="comment"># Mute</span>
+    last_action_time = current_time
+    </div>
+
+    <h3 style="color:var(--primary);margin-bottom:14px;">Libraries Used</h3>
+    <div class="lib-grid">
+      <div class="lib-card"><div class="lib-name">OpenCV</div><div class="lib-desc">Real-time webcam capture, image flip, resize, and UI overlay</div></div>
+      <div class="lib-card"><div class="lib-name">TensorFlow/Keras</div><div class="lib-desc">Load and run pre-trained gesture classification model</div></div>
+      <div class="lib-card"><div class="lib-name">NumPy</div><div class="lib-desc">Convert image frames to numerical arrays and reshape</div></div>
+      <div class="lib-card"><div class="lib-name">PyAutoGUI</div><div class="lib-desc">Simulate keyboard events (spacebar, arrow keys, M key)</div></div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="results">
+    <h2>📊 Experiments & Results</h2>
+    <div class="result-grid" style="margin-bottom:20px;">
+      <div class="result-card success">
+        <h4>✅ Success Cases</h4>
+        <ul>
+          <li>Play/Pause triggers accurately with Pointer gesture</li>
+          <li>5-second skip executes cleanly with Fist gesture</li>
+          <li>Mute/Unmute toggles correctly with Palm gesture</li>
+          <li>95%+ threshold prevents accidental triggers</li>
+          <li>2-second cooldown ensures smooth control</li>
+        </ul>
+      </div>
+      <div class="result-card fail">
+        <h4>❌ Failure Cases</h4>
+        <ul>
+          <li>Poor lighting reduces recognition accuracy</li>
+          <li>Complex backgrounds cause false positives</li>
+          <li>Extreme background changes confuse the model</li>
+          <li>Without cooldown: 30 keypresses/sec triggered</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Key Engineering Decision: Cooldown Logic</h3>
+      <p>Without a cooldown, a single held gesture caused 30+ repeated keypresses per second. A <strong>2-second cooldown timer</strong> combined with a <strong>95% confidence threshold</strong> ensures each gesture fires exactly once per intentional action.</p>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <section id="discussion">
+    <h2>💬 Discussion & Applications</h2>
+    <div class="card">
+      <h3>What We Learned</h3>
+      <ul>
+        <li><strong>Technical:</strong> Built a full AI pipeline — data collection → model training → real-time inference → system automation</li>
+        <li><strong>Collaboration:</strong> Pair programming caught logical errors (label ordering bugs) that solo coding would have missed</li>
+        <li><strong>Data Quality:</strong> Lighting/background bias significantly impacts accuracy; diverse data collection is critical</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Real-World Applications</h3>
+      <ul>
+        <li>🍳 Hands-free media control while cooking or eating</li>
+        <li>♿ Accessibility tool for users with limited mobility</li>
+        <li>🏋️ Gym/exercise environments where hands are occupied</li>
+        <li>📺 Smart TV and home automation gesture interfaces</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Future Improvements</h3>
+      <ul>
+        <li>Add volume control gestures (e.g., rotating finger)</li>
+        <li>Improve model robustness with augmented training data</li>
+        <li>Expand to control other applications beyond YouTube</li>
+        <li>Deploy as a lightweight background service / system tray app</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:26px;">
+      <h3>References</h3>
+      <ul>
+        <li>Google Teachable Machine — <a href="https://teachablemachine.withgoogle.com" target="_blank" style="color:var(--accent);">teachablemachine.withgoogle.com</a></li>
+        <li>OpenCV Documentation — <a href="https://docs.opencv.org" target="_blank" style="color:var(--accent);">docs.opencv.org</a></li>
+        <li>TensorFlow/Keras API — <a href="https://www.tensorflow.org/api_docs" target="_blank" style="color:var(--accent);">tensorflow.org/api_docs</a></li>
+        <li>PyAutoGUI Documentation — <a href="https://pyautogui.readthedocs.io" target="_blank" style="color:var(--accent);">pyautogui.readthedocs.io</a></li>
+        <li>GitHub — <a href="https://github.com/sprcme" target="_blank" style="color:var(--accent);">github.com/sprcme</a></li>
+      </ul>
+    </div>
+    <div style="margin-top:24px;text-align:center;">
+      <button class="goto-btn" onclick="showPage('home')">← Back to Personal Page</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>EF1003 Term Project 01 · Team 7 · Lee Jungheon (20240538) & Wang Junhwan (20260063)</p>
+    <p style="margin-top:8px;">KENTECH School of Energy Engineering · <a onclick="showPage('home')">← Back to Personal Page</a></p>
+  </footer>
+
+</div><!-- /page-project -->
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function scrollTo(id) {
+    setTimeout(function() {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
+</script>
+</body>
+</html>
